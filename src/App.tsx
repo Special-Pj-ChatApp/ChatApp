@@ -1,13 +1,19 @@
-import { useState } from 'react'
+import { Route, Routes, BrowserRouter } from 'react-router'
 import './App.css'
-import { GenericButton } from './components/Button'
-import ButtonIcon from './assets/react.svg'
+import HomePage from './pages/HomePage'
+import CallRoom from './pages/CallRoom'
 
 function App() {
-  const [size, setSize] = useState(30)
+
   return (
     <>
-      <GenericButton image={ButtonIcon} size={size} onClick={() => {setSize(pSize => pSize * 2)}} />
+      <BrowserRouter>
+      
+        <Routes>
+          <Route path='/' element={<HomePage />} />
+          <Route path='/callroom' element={<CallRoom />} />
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
