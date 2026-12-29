@@ -1,0 +1,131 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Comment @AstroJonas",
+  "steps": [
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Table should be public.profiles but I didn't use\r\nas supabase automatically create two default schemas which is \"public\" and  \"auth\"\r\nin which a built-in table called \"users\" stores every user's email,pw and their long random id.",
+      "line": 2
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "A list of simple words like {'Music' , 'Coding'} /\r\ndefault ->> empty list instead of NULL to avoid iteration of Null value",
+      "line": 8
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Video call room ID for ZEGOCLOUD  and no two sessions can share the same room.",
+      "line": 20
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Tracks where the call is at.The 'check' rule blocks typos so only those 5 exact words are allowed.",
+      "line": 25
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "TO make two user_id random so that one user can't be both at the same time .",
+      "line": 30
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "The waiting user. Making user_id the primary key stops the same user from entering the waiting room twice at the same time.",
+      "line": 36
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Automatically records what time they joined the queue (so your matching RPC can pick who has been waiting longest).",
+      "line": 41
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Links to their new session once matched. Notice on delete set null — if a session is deleted, the queue row stays and just clears this link to NULL\r\n",
+      "line": 42
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Links 1-to-1 to a specific call. Each session can only have one reveal state.",
+      "line": 48
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "True/false: Did both User A and B click agree to reveal?",
+      "line": 53
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Auto-generated random ID for each message.",
+      "line": 62
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Which call session this message belongs to.",
+      "line": 63
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Optional file/image path if they upload an attachment.",
+      "line": 66
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Exact time the message was sent.",
+      "line": 67
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Auto-generated random ID for each report.",
+      "line": 74
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Which call session the report is about.",
+      "line": 75
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Optional extra details the user types in.",
+      "line": 82
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "The user who clicked \"Block.\"",
+      "line": 90
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "The user who got blocked.",
+      "line": 91
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Optional note on why they blocked them.",
+      "line": 92
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "A composite primary key (two columns combined). It guarantees User A can't block User B twice in the database.",
+      "line": 94
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Safety rule: guarantees a user can't block themselves.",
+      "line": 95
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "3 indexes speeds up:\r\n\r\nidx_match_queue_searching on match_queue (status, enqueued_at) =>>\r\n\r\nSpeeds up your matchmaking function when it looks for everyone with status = 'searching', sorted by who has been waiting longest (enqueued_at).\r\n\r\nidx_match_sessions_users on match_sessions (user_a_id, user_b_id, status) =>>\r\n\r\nSpeeds up checking whether two users already have an 'active' or 'matched' call together.\r\n\r\nidx_session_messages_session on session_messages (session_id, created_at) =>>\r\n\r\nSpeeds up loading the chat messages for one specific call in time order (created_at).",
+      "line": 99
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "For both teach & learn skills 'Objects' to store ( Used jsonb which starts an empty JSON list'[]')",
+      "line": 9
+    },
+    {
+      "file": "src/features/supabase/migration/001_schema.sql",
+      "description": "Built in gen_random_uuid() tells Supabase to create auto-generate a random UUID every time a new match is created",
+      "line": 19
+    }
+  ]
+}
