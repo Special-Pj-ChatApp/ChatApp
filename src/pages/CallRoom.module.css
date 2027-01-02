@@ -1,0 +1,44 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding: 16px;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+.stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.videoSlot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #171717;
+    color: #d4d4d4;
+}
+
+.error {
+    padding: 0 16px;
+    text-align: center;
+    color: #f87171;
+}
+
+.controls {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
