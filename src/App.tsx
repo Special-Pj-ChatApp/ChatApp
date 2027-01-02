@@ -1,7 +1,7 @@
 import { Route, Routes, BrowserRouter } from 'react-router'
 import './App.css'
 import HomePage from './pages/HomePage'
-import CallRoom from './pages/CallRoom'
+import CallRoomPage from './pages/CallRoom'
 
 function App() {
 
@@ -11,7 +11,7 @@ function App() {
       
         <Routes>
           <Route path='/' element={<HomePage />} />
-          <Route path='/callroom' element={<CallRoom />} />
+          <Route path='/callroom' element={<CallRoomPage />} />
         </Routes>
       </BrowserRouter>
     </>
